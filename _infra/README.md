@@ -83,7 +83,9 @@ hosted_zone_id            = "Z123EXAMPLE"
 
 ## Secrets & Automation
 
-For CI/CD (e.g., GitHub Actions):
+This repo has no CI/CD. robopslive.com is now built and deployed from a separate repo, so nothing here should deploy to it.
+
+If you fork this for your own site and add CI/CD (e.g., GitHub Actions), prefer short-lived credentials through OIDC over stored AWS keys. For Terraform inputs:
 
 - Base64-encode your local `terraform.tfvars`, store it as a single secret, and decode it before running Terraform; or
 - Set individual secrets using the `TF_VAR_` prefix (e.g., `TF_VAR_domain_name`, `TF_VAR_hosted_zone_id`).
